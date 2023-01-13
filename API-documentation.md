@@ -12,7 +12,7 @@ Some notes:
 ```
 Description: Login to a user account
 Requires being logged in: No
-Parameters (body (content-type: application/json)):
+Parameters (body):
 	username (required): the username of the user account
 	password (required): the password of the user account
 Returns:
