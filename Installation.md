@@ -7,3 +7,27 @@ cd /opt/Noted
 python3 -m pip install -r requirements.txt
 python3 Noted.py
 ```
+
+## MacOS
+```bash
+sudo apt-get install git python3-pip
+sudo git clone https://github.com/Casvt/Noted.git /opt/Noted
+cd /opt/Noted
+python3 -m pip install -r requirements.txt
+python3 Noted.py
+```
+
+## Windows
+1. Install python [in the Microsoft Store](https://www.microsoft.com/store/productId/9PJPW5LDXLZ5)
+2. Install pip [using these instructions](https://www.liquidweb.com/kb/install-pip-windows/)
+3. Download the latest release here: [https://github.com/Casvt/Noted/zipball/master](https://github.com/Casvt/Noted/zipball/master)
+4. Extract the ZIP file
+5. With the folder open, right click and select `Open in Terminal`.
+6. Type the following command:
+```bash
+python3 -m pip install -r requirements.txt
+```
+7. Type the following command:
+```bash
+python3 Noted.py
+```
