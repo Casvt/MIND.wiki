@@ -1,4 +1,7 @@
 See the instructions on how to setup Noted for your OS below.
+
+NOTE: Make sure to set all time related settings (time, date, timezone, etc.) correct on your computer, as Noted depends on it to work correctly.
+
 ## Linux
 ```bash
 sudo apt-get install git python3-pip
