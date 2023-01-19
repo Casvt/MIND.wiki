@@ -135,7 +135,7 @@ Requires being logged in: Yes
 URL Parameters:
 	{id}:
 		The id of the notification service
-Parameters (body (content-type: application/json)):
+Parameters (body):
 	title: The new title of the entry.
 	url: The new apprise url of the entry.
 Returns:
@@ -171,7 +171,7 @@ Parameters (url):
 	sort_by: how to sort the result. Allowed values are 'title', 'title_reversed', 'time' and 'time_reversed'
 Returns:
 	200:
-		The id, title, url and username of every reminder
+		The id, title, text, time, notification_service, notification_service_title, repeat_quantity and repeat_interval of each reminder
 ```
 
 ### POST
@@ -183,9 +183,11 @@ Parameters (body):
 	time (required): the epoch timestamp that the reminder should be sent at
 	notification_service (required): the id of the notification service to use to send the notification
 	text: the body of the reminder
+	repeat_quantity ('year', 'month', 'week', 'day', 'hours', 'minutes'): The quantity of the repeat_interval
+	repeat_interval: The number of the interval
 Returns:
 	200:
-		The id of the new reminder entry
+		The info about the new reminder entry
 	400:
 		KeyNotFound: One of the required parameters was not given
 ```
@@ -231,6 +233,8 @@ Parameters (body):
 	time: The new epoch timestamp the the reminder should be send.
 	notification_service: The new id of the notification service to use to send the reminder.
 	text: The new body of the reminder.
+	repeat_quantity ('year', 'month', 'week', 'day', 'hours', 'minutes'): The quantity of the repeat_interval
+	repeat_interval: The number of the interval 
 Returns:
 	200:
 		Reminder updated successfully
@@ -252,3 +256,75 @@ Returns:
 		No reminder found with the given id
 ```
 
+# Template management
+## /api/templates
+### GET
+```
+Description: Get a list of all templates
+Requires being logged in: Yes
+Returns:
+	200:
+		The id, title, notification_service and text of every template
+```
+
+### POST
+```
+Description: Add a template
+Requires being logged in: Yes
+Parameters (body):
+	title (required): the title of the template
+	notification_service (required): the id of the notification service to use to send the notification
+	text: the body of the template
+Returns:
+	200:
+		The info about the new template entry
+	400:
+		KeyNotFound: One of the required parameters was not given
+```
+
+## /api/templates/{id}
+### GET
+```
+Description: Manage a specific template
+Requires being logged in: Yes
+URL Parameters:
+	{id}:
+		The id of the template
+Returns:
+	200:
+		All info about the template
+	404:
+		No template found with the given id
+```
+
+### PUT
+```
+Description: Edit the template
+Requires being logged in: Yes
+URL Parameters:
+	{id}:
+		The id of the template
+Parameters (body):
+	title: The new title of the entry.
+	notification_service: The new id of the notification service to use to send the reminder.
+	text: The new body of the template.
+Returns:
+	200:
+		Template updated successfully
+	404:
+		No template found with the given id
+```
+
+### DELETE
+```
+Description: Delete the template
+Requires being logged in: Yes
+URL Parameters:
+	{id}:
+		The id of the template
+Returns:
+	200:
+		Template deleted successfully
+	404:
+		No template found with the given id
+```
