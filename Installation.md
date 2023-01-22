@@ -5,10 +5,9 @@ NOTE: Make sure to set all time related settings (time, date, timezone, etc.) co
 ## Docker
 Replace the timezone value (`TZ=`) to the [TZ database name](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) of your timezone!
 ```bash
-docker volume create noted-db
 docker run -d \
 	--name noted \
-	-v noted-db:/app \
+	-v noted-db:/app/db \
 	-e TZ=Europe/Amsterdam \
 	-p 8080:8080 \
 	mrcas/noted:latest
